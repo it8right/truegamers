@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1080px;
+        background: #07090f;
+        overflow: hidden;
+      }
+      .card {
+        position: relative;
+        width: 1080px;
+        height: 1080px;
+        background:
+          radial-gradient(circle at 50% 46%, rgba(47, 123, 255, 0.34), transparent 42%),
+          radial-gradient(circle at 50% 50%, rgba(127, 212, 255, 0.12), transparent 62%),
+          #07090f;
+      }
+      .ring {
+        position: absolute;
+        inset: 78px;
+        border: 2px solid rgba(127, 212, 255, 0.28);
+        box-shadow:
+          0 0 40px rgba(47, 123, 255, 0.35),
+          inset 0 0 80px rgba(47, 123, 255, 0.12);
+      }
+      .logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 720px;
+        transform: translate(-50%, -50%);
+        filter: drop-shadow(0 0 28px rgba(47, 123, 255, 0.55));
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="ring"></div>
+      <img class="logo" src="../../site/assets/logo-truegamers.svg" alt="TrueGamers" />
+    </div>
+  </body>
+</html>

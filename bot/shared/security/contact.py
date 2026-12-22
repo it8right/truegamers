@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-import hashlib
-import hmac
+import json
 import re
+
+from shared.security.init_data import InitDataError, verify_webapp_signature
 
 
 def normalize_phone(raw: str) -> str:
@@ -16,31 +17,38 @@ def normalize_phone(raw: str) -> str:
     return "+" + digits
 
 
+def mask_phone(phone: str) -> str:
+    digits = re.sub(r"\D+", "", phone or "")
+    if len(digits) < 4:
+        return "номер скрыт"
+    return f"+{digits[0]} *** ***-{digits[-4:-2]}-{digits[-2:]}"
+
+
 def verify_webapp_contact(
     *,
     bot_token: str,
-    phone_number: str,
-    contact_user_id: int,
+    contact_response: str,
     expected_tg_id: int,
-    contact_hash: str,
 ) -> str:
-    """Проверка hash контакта из Telegram.WebApp.requestContact."""
-    if int(contact_user_id) != int(expected_tg_id):
+    """Проверка сырого response из Telegram.WebApp.requestContact."""
+    try:
+        pairs = verify_webapp_signature(contact_response, bot_token)
+    except InitDataError as e:
+        raise ValueError("invalid contact hash") from e
+
+    raw_contact = pairs.get("contact")
+    if not raw_contact:
+        raise ValueError("contact missing")
+    try:
+        contact = json.loads(raw_contact)
+    except json.JSONDecodeError as e:
+        raise ValueError("contact missing") from e
+
+    contact_user_id = contact.get("user_id")
+    if contact_user_id is None or int(contact_user_id) != int(expected_tg_id):
         raise ValueError("contact user mismatch")
 
-    secret = hashlib.sha256(bot_token.encode()).digest()
-    candidates = (
-        f"{phone_number}:{contact_user_id}",
-        f"{phone_number}{contact_user_id}",
-    )
-    ok = any(
-        hmac.compare_digest(
-            hmac.new(secret, payload.encode(), hashlib.sha256).hexdigest(),
-            contact_hash,
-        )
-        for payload in candidates
-    )
-    if not ok:
-        raise ValueError("invalid contact hash")
-
-    return normalize_phone(phone_number)
+    phone = contact.get("phone_number")
+    if not phone:
+        raise ValueError("invalid phone")
+    return normalize_phone(str(phone))

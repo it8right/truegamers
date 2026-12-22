@@ -58,6 +58,11 @@ async def activate_promo(
     if promo.require_channel and not channel_member_ok:
         return ActivateResult(False, "no_channel", "Подпишись на канал клуба и попробуй снова")
 
+    from shared.services.account import is_phone_banned
+
+    if await is_phone_banned(session, phone):
+        return ActivateResult(False, "phone_banned", "Этот номер заблокирован. Обратись к администратору клуба")
+
     try:
         check_fake_signals(user, settings, strict=promo.strict_accounts)
     except AntifraudError as e:
@@ -121,19 +126,14 @@ async def activate_promo(
                 return ActivateResult(False, "duplicate", "Этот промокод уже активирован")
 
             db_user = await session.get(User, user.id)
-            if db_user is None:
-                session.add(
-                    User(
-                        tg_id=user.id,
-                        phone=phone,
-                        username=user.username,
-                        has_photo=bool(user.photo_url),
-                    )
-                )
-            else:
-                db_user.phone = phone
-                db_user.username = user.username
-                db_user.has_photo = bool(user.photo_url)
+            if db_user is None or not db_user.phone:
+                await session.rollback()
+                return ActivateResult(False, "need_register", "Сначала пройди регистрацию в Mini App")
+            if db_user.phone != phone:
+                await session.rollback()
+                return ActivateResult(False, "phone_mismatch", "Номер не совпадает с регистрацией")
+            db_user.username = user.username
+            db_user.has_photo = bool(user.photo_url)
 
             if locked.only_new:
                 prior = (
@@ -186,7 +186,7 @@ async def activate_promo(
     return ActivateResult(
         True,
         "ok",
-        "Заявка принята — покажи код админу на стойке, он начислит баллы в LANGAME",
+        "Заявка принята — покажи номер заявки админу на стойке, он начислит баллы в LANGAME",
         ticket=ticket,
         reward_points=reward,
         status=ActivationStatus.pending.value,

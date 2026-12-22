@@ -22,5 +22,15 @@ body {
     var(--tg-bg);
   color: var(--tg-text);
   font-family: Manrope, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
   -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }

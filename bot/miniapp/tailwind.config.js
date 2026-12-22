@@ -12,7 +12,7 @@ export default {
       },
       fontFamily: {
         sans: ["Manrope", "system-ui", "sans-serif"],
-        display: ["Tektur", "Manrope", "sans-serif"],
+        display: ["Manrope", "system-ui", "sans-serif"],
       },
     },
   },

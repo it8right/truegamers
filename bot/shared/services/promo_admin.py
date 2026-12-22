@@ -69,13 +69,23 @@ async def list_promos(session: AsyncSession, limit: int = 20) -> list[Promocode]
 
 
 async def deactivate_promo(session: AsyncSession, code: str, admin_id: int) -> bool:
+    return await set_promo_active(session, code, admin_id, active=False)
+
+
+async def set_promo_active(session: AsyncSession, code: str, admin_id: int, *, active: bool) -> bool:
     promo = (
         await session.execute(select(Promocode).where(Promocode.code == code.strip().upper()))
     ).scalar_one_or_none()
     if not promo:
         return False
-    promo.active = False
-    session.add(AdminAction(admin_tg_id=admin_id, action="deactivate", payload=promo.code))
+    promo.active = active
+    session.add(
+        AdminAction(
+            admin_tg_id=admin_id,
+            action="activate" if active else "deactivate",
+            payload=promo.code,
+        )
+    )
     await session.commit()
     return True
 

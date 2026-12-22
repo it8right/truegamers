@@ -1,24 +1,5 @@
 /// <reference types="vite/client" />
 
-interface TelegramWebAppContact {
-  contact: {
-    phone_number: string;
-    user_id?: number;
-    first_name?: string;
-    last_name?: string;
-  };
-  responseUnsafe?: {
-    auth_date?: string;
-    hash?: string;
-    contact?: {
-      phone_number: string;
-      user_id: number;
-      first_name?: string;
-      last_name?: string;
-    };
-  };
-}
-
 interface TelegramWebApp {
   initData: string;
   initDataUnsafe: {
@@ -27,6 +8,7 @@ interface TelegramWebApp {
   };
   ready: () => void;
   expand: () => void;
+  close: () => void;
   themeParams: Record<string, string>;
   MainButton: {
     text: string;
@@ -47,7 +29,6 @@ interface TelegramWebApp {
     notificationOccurred: (type: "error" | "success" | "warning") => void;
     impactOccurred: (style: "light" | "medium" | "heavy") => void;
   };
-  requestContact: (cb: (shared: boolean, response?: TelegramWebAppContact) => void) => void;
   openTelegramLink: (url: string) => void;
 }
 

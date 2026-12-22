@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from apps.api.routes import activate, health, session
+from apps.api.routes import account, activate, admin, guard, health, session
 from shared.config import get_settings
 from shared.db.session import init_db
 
@@ -28,7 +28,10 @@ def create_app() -> FastAPI:
     )
     app.include_router(health.router)
     app.include_router(session.router)
+    app.include_router(guard.router)
+    app.include_router(account.router)
     app.include_router(activate.router)
+    app.include_router(admin.router)
     return app
 
 

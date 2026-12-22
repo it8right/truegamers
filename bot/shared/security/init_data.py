@@ -24,16 +24,17 @@ class InitDataError(ValueError):
     pass
 
 
-def parse_and_validate_init_data(
-    init_data: str,
+def verify_webapp_signature(
+    raw: str,
     bot_token: str,
     *,
     max_age_sec: int = 86400,
-) -> InitDataUser:
-    if not init_data or not bot_token:
+) -> dict[str, str]:
+    """Проверка подписи Mini App: initData и сырой response от requestContact."""
+    if not raw or not bot_token:
         raise InitDataError("missing initData or bot token")
 
-    pairs = dict(parse_qsl(init_data, keep_blank_values=True))
+    pairs = dict(parse_qsl(raw, keep_blank_values=True))
     received_hash = pairs.pop("hash", None)
     if not received_hash:
         raise InitDataError("hash missing")
@@ -47,6 +48,16 @@ def parse_and_validate_init_data(
     auth_date = int(pairs.get("auth_date", "0") or "0")
     if auth_date and max_age_sec and time.time() - auth_date > max_age_sec:
         raise InitDataError("initData expired")
+    return pairs
+
+
+def parse_and_validate_init_data(
+    init_data: str,
+    bot_token: str,
+    *,
+    max_age_sec: int = 86400,
+) -> InitDataUser:
+    pairs = verify_webapp_signature(init_data, bot_token, max_age_sec=max_age_sec)
 
     user_raw = pairs.get("user")
     if not user_raw:

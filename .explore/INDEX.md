@@ -31,8 +31,16 @@ Follow it before writing code here.
 asset cache bust :: RULE :: site/index.html :: bump ?v= on the css or js you edit
 edit live tree only :: RULE :: site and bot :: backups are frozen, never the source
 promo credit flow :: RULE :: bot :: activation creates pending; admin marks credited after LANGAME
+manual phone register :: RULE :: bot :: Mini App registration takes a typed LANGAME phone and accepted abuse rules
+hidden promo voucher :: RULE :: bot :: guest sees bonus amount and ticket, never the promo code
+admin miniapp desk :: RULE :: bot/apps/api/routes/admin.py :: claims search bans promo toggle via initData
+ban requires reason :: RULE :: bot :: admin ban opens a reason modal and API rejects empty reason
+miniapp only surface :: RULE :: bot :: guest and admin actions live in Mini App; bot only opens it
+bot guard captcha :: RULE :: bot/shared/security/guard.py :: register activate recover need query_id captcha rate limit
+channel start :: RULE :: bot/apps/tg :: channel button is t.me start code_ not startapp
 carousel wrap snap :: RULE :: site/ui3d.js :: offsets wrap or release flies the row
 desktop stays put :: RULE :: site :: phone rules live only in mobile.css and mobile.js
+map fit floor :: RULE :: site/ui3d.js :: refit must scale below 0.3 or the phone map clips
 deploy needs clean main :: RULE :: deploy :: scripts refuse dirty tree and do not commit
 
 ## Real paths — repo map missed these
@@ -48,10 +56,11 @@ pages workflow :: REAL :: .github/workflows/pages.yml :: builds Mini App and pub
 railway api config :: REAL :: bot/railway.api.json :: uvicorn start and healthcheck
 railway bot config :: REAL :: bot/railway.bot.json :: python -m apps.tg.main
 activate endpoint :: REAL :: bot/apps/api/routes/activate.py :: antifraud + pending claim
-admin fsm :: REAL :: bot/apps/tg/handlers/admin.py :: create post deactivate
-claims queue :: REAL :: bot/apps/tg/handlers/claims.py :: LANGAME manual credit buttons
-miniapp ui :: REAL :: bot/miniapp/src/App.tsx :: claim + done screens
+admin launcher :: REAL :: bot/apps/tg/handlers/admin.py :: /admin only opens Mini App
+miniapp ui :: REAL :: bot/miniapp/src/App.tsx :: register cabinet vouchers admin console
+recovery queue :: REAL :: bot/apps/api/routes/admin.py :: Mini App recoveries approve or reject
+channel card :: REAL :: bot/assets/channel-card.png :: square brand photo for posts
 
 ---
-entries: journalled after phone shell and deploy scripts
+entries: journalled after miniapp-only admin and bot guard
 cap: 40 per bucket
