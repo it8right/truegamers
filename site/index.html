@@ -9,7 +9,8 @@
   <meta name="description" content="TrueGamers — компьютерный клуб в Тюмени: мощное железо, зоны Universe / Bootcamp / Bootcamp VIP и PS5, бронирование в LANGAME. Адрес: ул. Заречный проезд, 14.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="mobile.css?v=3">
   <style>html,body{margin:0;background:#07090f;color:#eaf1ff}</style>
 </head>
 <body>
@@ -433,10 +434,10 @@
                   <a class="btn btn-small btn-ghost" data-telegram-admin href="https://t.me/tg_zareka_tmn" target="_blank" rel="noopener">Написать администратору</a>
                 </div>
               </div>
-              <a class="contact-qr" data-telegram-admin href="https://t.me/tg_zareka_tmn" target="_blank" rel="noopener" aria-label="QR: написать администратору">
+              <button class="contact-qr" type="button" data-qr-open aria-haspopup="dialog" aria-controls="qr-zoom" aria-label="Показать QR администратора">
                 <img data-qr-admin alt="" width="112" height="112" loading="lazy" decoding="async">
                 <span class="mono">Админ</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -450,12 +451,29 @@
     </section>
   </main>
 
+  <nav class="m-dock" id="m-dock" aria-label="Разделы на телефоне">
+    <a href="#hero">Главная</a>
+    <a href="#prices">Цены</a>
+    <a href="#booking">Бронь</a>
+    <a href="#contacts">Связь</a>
+    <button type="button" data-m-menu>Ещё</button>
+  </nav>
+
   <div class="slide-atmosphere" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
+  <div class="qr-zoom" id="qr-zoom" hidden>
+    <button class="qr-zoom-back" type="button" data-qr-close aria-label="Закрыть QR"></button>
+    <div class="qr-zoom-card" role="dialog" aria-modal="true" aria-labelledby="qr-zoom-title" tabindex="-1">
+      <img data-qr-admin-lg alt="QR: написать администратору" width="280" height="280">
+      <p id="qr-zoom-title">Написать администратору</p>
+    </div>
+  </div>
+
   <script src="config.js"></script>
   <script src="core.js?v=18" defer></script>
-  <script src="os.js?v=18" defer></script>
+  <script src="os.js?v=19" defer></script>
   <script src="ui3d.js?v=39" defer></script>
+  <script src="mobile.js?v=2" defer></script>
 </body>
 </html>

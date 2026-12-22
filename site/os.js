@@ -35,11 +35,88 @@
       if (CFG.phoneLabel && a.classList.contains("contact-link")) a.textContent = CFG.phoneLabel;
     });
   }
-  // QR администратора (лёгкий внешний генератор; ссылка всё равно кликабельна).
+  // QR администратора (лёгкий внешний генератор). По нажатию код раскрывается.
   var qrAdmin = $("[data-qr-admin]");
-  if (qrAdmin && CFG.telegramAdmin) {
-    qrAdmin.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=8&color=0b1222&bgcolor=e8f2ff&data=" +
-      encodeURIComponent(CFG.telegramAdmin);
+  var qrAdminLg = $("[data-qr-admin-lg]");
+  var qrOpenBtn = $("[data-qr-open]");
+  var qrZoom = $("#qr-zoom");
+  var qrCard = qrZoom && $(".qr-zoom-card", qrZoom);
+  var qrBusy = false;
+  var qrUrl = CFG.telegramAdmin || "";
+  function qrSrc(size) {
+    return "https://api.qrserver.com/v1/create-qr-code/?size=" + size + "x" + size +
+      "&margin=8&color=0b1222&bgcolor=e8f2ff&data=" + encodeURIComponent(qrUrl);
+  }
+  if (qrAdmin && qrUrl) qrAdmin.src = qrSrc(160);
+  if (qrAdminLg && qrUrl) qrAdminLg.src = qrSrc(512);
+
+  function qrOpen() {
+    return qrZoom && !qrZoom.hidden;
+  }
+
+  function qrInvert(from, to) {
+    var dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+    var dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+    var s = Math.min(from.width / Math.max(to.width, 1), from.height / Math.max(to.height, 1));
+    return "translate(" + dx + "px," + dy + "px) scale(" + s + ")";
+  }
+
+  function setQrZoom(open) {
+    if (!qrZoom || !qrCard || !qrOpenBtn || qrBusy) return;
+    if (open === qrOpen()) return;
+    qrBusy = true;
+    var from = qrOpenBtn.getBoundingClientRect();
+    if (open) {
+      qrZoom.hidden = false;
+      qrCard.style.transition = "none";
+      qrCard.style.transform = "none";
+      var to = qrCard.getBoundingClientRect();
+      qrCard.style.transform = reduce ? "none" : qrInvert(from, to);
+      qrOpenBtn.classList.add("is-zoomed");
+      document.body.classList.add("qr-open");
+      requestAnimationFrame(function () {
+        qrZoom.classList.add("is-open");
+        qrCard.style.transition = reduce ? "none" : "transform 480ms cubic-bezier(.16, 1, .3, 1)";
+        qrCard.style.transform = "none";
+        qrCard.focus({ preventScroll: true });
+        window.setTimeout(function () { qrBusy = false; }, reduce ? 0 : 500);
+      });
+      return;
+    }
+    var current = qrCard.getBoundingClientRect();
+    qrZoom.classList.remove("is-open");
+    if (reduce) {
+      qrZoom.hidden = true;
+      qrOpenBtn.classList.remove("is-zoomed");
+      document.body.classList.remove("qr-open");
+      qrBusy = false;
+      qrOpenBtn.focus({ preventScroll: true });
+      return;
+    }
+    qrCard.style.transition = "transform 380ms cubic-bezier(.4, 0, .2, 1)";
+    qrCard.style.transform = qrInvert(from, current);
+    window.setTimeout(function () {
+      qrZoom.hidden = true;
+      qrCard.style.transition = "none";
+      qrCard.style.transform = "none";
+      qrOpenBtn.classList.remove("is-zoomed");
+      document.body.classList.remove("qr-open");
+      qrBusy = false;
+      qrOpenBtn.focus({ preventScroll: true });
+    }, 390);
+  }
+
+  if (qrOpenBtn && qrZoom) {
+    qrOpenBtn.addEventListener("click", function () { setQrZoom(true); });
+    qrZoom.addEventListener("click", function (e) {
+      if (e.target.closest("[data-qr-close]")) setQrZoom(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && qrOpen()) {
+        e.preventDefault();
+        setQrZoom(false);
+      }
+    });
   }
 
   function toast(msg) {
@@ -225,7 +302,7 @@
   // с прокрутки длинного слайда, он слайд не переключает: у края нужен новый жест.
   var wheelLast = 0, wheelUsed = false, wheelAcc = 0, wheelDir = 0;
   function onWheel(e) {
-    if (menuOpen() || e.ctrlKey) return;
+    if (menuOpen() || qrOpen() || e.ctrlKey) return;
     var now = Date.now();
     var slide = slides[index];
     var dy = e.deltaY * (e.deltaMode === 1 ? 32 : (e.deltaMode === 2 ? 600 : 1));
@@ -265,7 +342,7 @@
     touchAtBottom = !s || !canScroll(s, 1);
   }, { passive: true });
   window.addEventListener("touchend", function (e) {
-    if (menuOpen() || !e.changedTouches[0]) return;
+    if (menuOpen() || qrOpen() || !e.changedTouches[0]) return;
     var dy = touchY - e.changedTouches[0].clientY;
     var dx = touchX - e.changedTouches[0].clientX;
     if (Math.abs(dy) < 50 || Math.abs(dx) > Math.abs(dy) || Date.now() - touchT > 900) return;
@@ -281,7 +358,7 @@
 
   window.addEventListener("wheel", onWheel, { passive: false });
   window.addEventListener("keydown", function (e) {
-    if (menuOpen()) return;
+    if (menuOpen() || qrOpen()) return;
     var tag = (e.target && e.target.tagName) || "";
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
     if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); go(index + 1); }
