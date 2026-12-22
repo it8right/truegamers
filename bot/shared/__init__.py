@@ -1,0 +1,1 @@
+"""Shared domain: config, DB, security, club adapter."""

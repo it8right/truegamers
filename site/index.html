@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <base href="./">
+  <meta name="theme-color" content="#07090f">
+  <title>TrueGamers — киберспортивный клуб в Тюмени</title>
+  <meta name="description" content="TrueGamers — компьютерный клуб в Тюмени: мощное железо, зоны Universe / Bootcamp / Bootcamp VIP и PS5, бронирование в LANGAME. Адрес: ул. Заречный проезд, 14.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css?v=38">
+  <style>html,body{margin:0;background:#07090f;color:#eaf1ff}</style>
+</head>
+<body>
+  <div class="preload" id="preload" aria-hidden="true">
+    <div class="preload-in">
+      <img src="assets/logo-truegamers.svg" alt="" width="124" height="44">
+      <ul class="preload-log" id="preload-log" aria-live="polite"></ul>
+      <div class="preload-line" aria-hidden="true"><i id="preload-scan"></i></div>
+      <span class="mono preload-cap" id="preload-cap">Инициализация…</span>
+    </div>
+  </div>
+  <a class="skip" href="#zones">К содержанию</a>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></g></symbol>
+    <symbol id="i-gamepad-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 11h4M8 9v4m7-1h.01M18 10h.01m-.69-5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-chev-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <div class="arena-fallback" aria-hidden="true"></div>
+  <canvas id="core" class="core" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="TrueGamers">
+      <img class="brand-mark" src="assets/logo-truegamers.svg" alt="" width="124" height="44" decoding="async">
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#zones">Залы</a>
+      <a href="#prices">Цены</a>
+      <a href="#games">Игры</a>
+      <a href="#booking">Бронь</a>
+      <a href="#bonuses">Бонусы</a>
+      <a href="#rules">Правила</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-nav" data-book href="#booking">Забронировать</a>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Открыть меню">
+        <svg class="ico ico-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="ico ico-close" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-panel" id="nav-panel" hidden>
+    <nav aria-label="Разделы">
+      <a href="#zones">Залы</a>
+      <a href="#prices">Цены</a>
+      <a href="#games">Игры</a>
+      <a href="#booking">Бронь</a>
+      <a href="#bonuses">Бонусы</a>
+      <a href="#rules">Правила</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn" data-book href="#booking">Забронировать</a>
+      <a class="btn btn-ghost" data-telegram href="https://t.me/truegamerssss" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+
+  <main id="top" class="slides">
+    <section class="hero slide is-active" id="hero" data-title="Главная">
+      <div class="hero-copy">
+        <h1><span class="h1-line">Пространство,</span><span class="h1-line">собранное вокруг</span><span class="h1-line h1-accent">игроков</span></h1>
+        <p class="hero-lead">TrueGamers — это сильное железо, комфорт и атмосфера, в которой хочется остаться на ещё один матч. Работаем круглосуточно.</p>
+        <div class="hero-cta">
+          <a class="btn" data-book href="#booking">Забронировать</a>
+          <a class="btn btn-ghost" href="#zones">Залы и цены</a>
+        </div>
+      </div>
+      <p class="hero-hint" aria-hidden="true">
+        <i class="hint-mark"></i>
+        <span class="hint-fine">Колесо мыши — следующий раздел</span>
+        <span class="hint-touch">Свайп вверх — следующий раздел</span>
+      </p>
+    </section>
+
+    <section class="section slide" id="zones" data-title="Залы">
+      <div class="wrap wrap-wide">
+        <header class="sec-head">
+          <span class="ghost-word" aria-hidden="true">Залы</span>
+          <div>
+            <p class="eyebrow">02 / Залы</p>
+            <h2>Своя зона для&nbsp;каждого игрока</h2>
+          </div>
+        </header>
+
+        <div class="zf" data-zf>
+          <div class="zf-stage">
+            <article class="zcard" data-zone="universe">
+              <div class="zc-view" aria-hidden="true">
+                <div class="ws"><i class="box m-leg" style="left:14px;top:32px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:200px;top:32px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:14px;top:92px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:200px;top:92px;width:6px;height:6px;--h:34px"></i><i class="box m-desk" style="left:10px;top:30px;width:200px;height:70px;--h:6px;--lift:34px"></i><i class="box m-pc" style="left:20px;top:38px;width:26px;height:44px;--h:52px;--lift:40px"></i><i class="box m-metal" style="left:98px;top:40px;width:28px;height:12px;--h:2px;--lift:40px"></i><i class="box m-metal" style="left:109px;top:44px;width:6px;height:4px;--h:14px;--lift:42px"></i><i class="box m-screen" style="left:64px;top:40px;width:96px;height:4px;--h:52px;--lift:52px"></i><i class="box m-key" style="left:72px;top:64px;width:72px;height:20px;--h:3px;--lift:40px"></i><i class="box m-mouse" style="left:158px;top:68px;width:11px;height:16px;--h:4px;--lift:40px"></i></div></div>
+              <div class="zc-head"><h3>Universe</h3><span class="mono">Z-01 · места 1–15</span></div>
+              <p class="zc-desc">Основной зал на 15 мест — для ежедневной игры и рейтинга.</p>
+              <dl class="zc-specs">
+                <div><dt>Видеокарта</dt><dd>MSI RTX 3060 / RTX 4060 8 ГБ</dd></div>
+                <div><dt>Процессор</dt><dd>Intel Core i5-9400F / i7-9700KF</dd></div>
+                <div><dt>Монитор</dt><dd>AOC 27" · 180Hz / 240Hz</dd></div>
+                <div><dt>ОЗУ</dt><dd>16 ГБ / 32 ГБ</dd></div>
+              </dl>
+              <p class="zc-gear">Razer Basilisk V3 · Dark Project KD1 · Razer BlackShark V2 X</p>
+            </article>
+            <article class="zcard" data-zone="bootcamp">
+              <div class="zc-view" aria-hidden="true">
+                <div class="ws"><i class="box m-leg" style="left:14px;top:32px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:200px;top:32px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:14px;top:92px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:200px;top:92px;width:6px;height:6px;--h:34px"></i><i class="box m-desk m-desk-rgb" style="left:10px;top:30px;width:200px;height:70px;--h:6px;--lift:34px"></i><i class="box m-pc m-pc-glass" style="left:18px;top:36px;width:28px;height:46px;--h:58px;--lift:40px"></i><i class="box m-pad" style="left:136px;top:58px;width:62px;height:34px;--h:1px;--lift:40px"></i><i class="box m-metal" style="left:100px;top:40px;width:30px;height:12px;--h:2px;--lift:40px"></i><i class="box m-metal" style="left:112px;top:44px;width:6px;height:4px;--h:14px;--lift:42px"></i><i class="box m-screen m-screen-b" style="left:56px;top:38px;width:118px;height:4px;--h:60px;--lift:52px"></i><i class="box m-key m-key-rgb" style="left:62px;top:64px;width:68px;height:20px;--h:3px;--lift:40px"></i><i class="box m-mouse" style="left:162px;top:66px;width:11px;height:16px;--h:4px;--lift:41px"></i></div>
+              </div>
+              <div class="zc-head"><h3>Bootcamp</h3><span class="mono">Z-02 · места 16–20</span></div>
+              <p class="zc-desc">Отдельная комната на пять мест — команда играет рядом.</p>
+              <dl class="zc-specs">
+                <div><dt>Видеокарта</dt><dd>RTX 4060 8 ГБ / RTX 5060 Gaming 8 ГБ</dd></div>
+                <div><dt>Процессор</dt><dd>AMD Ryzen 5 5600</dd></div>
+                <div><dt>Монитор</dt><dd>Acer 24.5" · 240Hz / 310Hz</dd></div>
+                <div><dt>ОЗУ</dt><dd>32 ГБ</dd></div>
+              </dl>
+              <p class="zc-gear">Logitech G403 Hero · Dark Project KD83A · HyperX Cloud Alpha S</p>
+            </article>
+            <article class="zcard" data-zone="vip">
+              <div class="zc-view" aria-hidden="true">
+                <div class="ws"><i class="box m-leg" style="left:14px;top:32px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:200px;top:32px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:14px;top:92px;width:6px;height:6px;--h:34px"></i><i class="box m-leg" style="left:200px;top:92px;width:6px;height:6px;--h:34px"></i><i class="box m-desk m-desk-vip" style="left:10px;top:30px;width:200px;height:70px;--h:6px;--lift:34px"></i><i class="box m-pad m-pad-vip" style="left:28px;top:56px;width:176px;height:38px;--h:1px;--lift:40px"></i><i class="box m-spk" style="left:24px;top:40px;width:12px;height:12px;--h:24px;--lift:40px"></i><i class="box m-spk" style="left:186px;top:40px;width:12px;height:12px;--h:24px;--lift:40px"></i><i class="box m-metal" style="left:100px;top:40px;width:32px;height:12px;--h:2px;--lift:40px"></i><i class="box m-metal" style="left:113px;top:44px;width:6px;height:4px;--h:14px;--lift:42px"></i><i class="box m-screen m-screen-v wing-l" style="left:40px;top:36px;width:34px;height:4px;--h:56px;--lift:52px"></i><i class="box m-screen m-screen-v" style="left:74px;top:36px;width:86px;height:4px;--h:56px;--lift:52px"></i><i class="box m-screen m-screen-v wing-r" style="left:160px;top:36px;width:34px;height:4px;--h:56px;--lift:52px"></i><i class="box m-key m-key-rgb" style="left:66px;top:64px;width:72px;height:20px;--h:3px;--lift:41px"></i><i class="box m-mouse m-mouse-rgb" style="left:164px;top:68px;width:11px;height:16px;--h:4px;--lift:41px"></i><i class="box m-pc m-pc-vip" style="left:220px;top:36px;width:30px;height:56px;--h:74px"></i></div>
+              </div>
+              <div class="zc-head"><h3>Bootcamp VIP</h3><span class="mono">Z-03 · места 21–24</span></div>
+              <p class="zc-desc">Четыре места на самом мощном железе клуба.</p>
+              <dl class="zc-specs">
+                <div><dt>Видеокарта</dt><dd>NVIDIA GeForce RTX 4070</dd></div>
+                <div><dt>Процессор</dt><dd>AMD Ryzen 5 7500F (6-Core)</dd></div>
+                <div><dt>Монитор</dt><dd>Samsung Odyssey G5 27" · 165Hz</dd></div>
+                <div><dt>ОЗУ</dt><dd>32 ГБ DDR5</dd></div>
+              </dl>
+              <p class="zc-gear">HyperX Pulsefire Raid · Epomaker TH80-Pro · HyperX Cloud Alpha S</p>
+            </article>
+            <article class="zcard" data-zone="ps5">
+              <div class="zc-view" aria-hidden="true">
+                <div class="ws"><i class="box m-black" style="left:24px;top:22px;width:190px;height:26px;--h:22px"></i><i class="box m-tv" style="left:40px;top:28px;width:140px;height:4px;--h:72px;--lift:22px"></i><i class="box m-ps5" style="left:192px;top:24px;width:12px;height:20px;--h:36px;--lift:22px"></i><i class="box m-leg" style="left:58px;top:78px;width:5px;height:5px;--h:20px"></i><i class="box m-leg" style="left:160px;top:78px;width:5px;height:5px;--h:20px"></i><i class="box m-leg" style="left:58px;top:110px;width:5px;height:5px;--h:20px"></i><i class="box m-leg" style="left:160px;top:110px;width:5px;height:5px;--h:20px"></i><i class="box m-table" style="left:54px;top:76px;width:114px;height:40px;--h:4px;--lift:20px"></i><i class="box m-white m-pad-ctl" style="left:76px;top:86px;width:24px;height:14px;--h:4px;--lift:24px"></i><i class="box m-black m-pad-ctl" style="left:122px;top:88px;width:24px;height:14px;--h:4px;--lift:24px"></i></div>
+              </div>
+              <div class="zc-head"><h3>Зона PS5</h3><span class="mono">Z-04 · TV5</span></div>
+              <p class="zc-desc">Консоль на большом экране — для компании до четырёх человек.</p>
+              <dl class="zc-specs">
+                <div><dt>Консоль</dt><dd>PlayStation 5</dd></div>
+                <div><dt>Экран</dt><dd>Телевизор 65" QLED</dd></div>
+                <div><dt>Геймпады</dt><dd>от 1 до 4</dd></div>
+              </dl>
+              <p class="zc-gear">Сверх четырёх человек — доплата 100 ₽ за место, не больше одного места.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section slide" id="prices" data-title="Цены">
+      <div class="wrap wrap-wide">
+        <header class="sec-head">
+          <span class="ghost-word" aria-hidden="true">Цены</span>
+          <div>
+            <p class="eyebrow">03 / Цены</p>
+            <h2>Прайс клуба</h2>
+          </div>
+          <p class="sec-lead">Цена зависит от зоны и времени. Для долгих сессий — пакеты на 3 и 5 часов, ночные тарифы и абонементы.</p>
+        </header>
+
+        <div class="price glass-panel">
+          <div class="price-head">Будни / выходные · ₽</div>
+          <table class="ptable" data-ptable>
+            <colgroup><col><col data-z="universe"><col data-z="universe"><col data-z="bootcamp"><col data-z="bootcamp"><col data-z="vip"><col data-z="vip"></colgroup>
+            <thead>
+              <tr><th class="pt-svc" rowspan="2">Услуга</th><th class="pt-z" colspan="2" data-z="universe">Universe</th><th class="pt-z" colspan="2" data-z="bootcamp">Bootcamp</th><th class="pt-z" colspan="2" data-z="vip">Bootcamp&nbsp;VIP</th></tr>
+              <tr class="pt-sub"><th class="pt-z">будни</th><th>вых.</th><th class="pt-z">будни</th><th>вых.</th><th class="pt-z">будни</th><th>вых.</th></tr>
+            </thead>
+            <tbody>
+              <tr class="pt-group"><th colspan="7">Кибер час · 1 час</th></tr>
+              <tr><th>00:00 – 17:00</th><td class="pt-z">90</td><td>100</td><td class="pt-z">140</td><td>150</td><td class="pt-z">170</td><td>190</td></tr>
+              <tr><th>17:00 – 00:00</th><td class="pt-z">110</td><td>120</td><td class="pt-z">150</td><td>160</td><td class="pt-z pt-na">—</td><td class="pt-na">—</td></tr>
+              <tr class="pt-group"><th colspan="7">Трипл килл · 3 часа</th></tr>
+              <tr><th>00:00 – 17:00</th><td class="pt-z">240</td><td>270</td><td class="pt-z">370</td><td>400</td><td class="pt-z">470</td><td>490</td></tr>
+              <tr><th>17:00 – 00:00</th><td class="pt-z">300</td><td>330</td><td class="pt-z">400</td><td>430</td><td class="pt-z pt-na">—</td><td class="pt-na">—</td></tr>
+              <tr class="pt-group"><th colspan="7">Ультра килл · 5 часов</th></tr>
+              <tr><th>00:00 – 17:00</th><td class="pt-z">400</td><td>450</td><td class="pt-z">560</td><td>600</td><td class="pt-z">680</td><td>750</td></tr>
+              <tr><th>17:00 – 00:00</th><td class="pt-z">500</td><td>550</td><td class="pt-z">600</td><td>640</td><td class="pt-z pt-na">—</td><td class="pt-na">—</td></tr>
+              <tr class="pt-group"><th colspan="7">Ночные тарифы</th></tr>
+              <tr><th><span class="pt-tag">PLUS</span>Кибер ночь <i>22:00 – 10:00 · 12 ч</i></th><td class="pt-z" colspan="2">600</td><td class="pt-z" colspan="2">800</td><td class="pt-z pt-na" colspan="2">—</td></tr>
+              <tr><th>Кибер ночь <i>22:00 – 08:00 · 10 ч</i></th><td class="pt-z" colspan="2">700</td><td class="pt-z" colspan="2">900</td><td class="pt-z">900</td><td>1000</td></tr>
+              <tr><th><span class="pt-tag">ENERGY</span>Кибер ночь <i>22:00 – 08:00 · 10 ч</i></th><td class="pt-z" colspan="2">600</td><td class="pt-z" colspan="2">800</td><td class="pt-z pt-na" colspan="2">—</td></tr>
+              <tr><th><span class="pt-tag">LIGHT</span>Кибер ночь <i>23:00 – 06:00 · 7 ч</i></th><td class="pt-z" colspan="2">500</td><td class="pt-z" colspan="2">700</td><td class="pt-z pt-na" colspan="2">—</td></tr>
+            </tbody>
+          </table>
+          <ul class="price-extra">
+            <li data-z="universe">Кибер сутки · Universe <b>1 500 ₽</b></li>
+            <li data-z="bootcamp">Кибер сутки · Bootcamp <b>2 500 ₽</b></li>
+            <li data-z="ps5">TV · 1 час <b>250 ₽</b></li>
+            <li data-z="ps5">TV · 3 часа <b>650 ₽</b></li>
+            <li data-z="ps5">TV · 10 часов <b>1 500 ₽</b></li>
+          </ul>
+        </div>
+        <p class="note">Абонементы действуют с момента активации. Актуальные цены и свободные места — в приложении LANGAME.</p>
+      </div>
+    </section>
+
+    <section class="section slide" id="games" data-title="Игры">
+      <div class="wrap wrap-wide">
+        <header class="sec-head">
+          <span class="ghost-word" aria-hidden="true">Игры</span>
+          <div>
+            <p class="eyebrow">04 / Игры</p>
+            <h2>Библиотека игр</h2>
+          </div>
+          <p class="sec-lead">Популярное уже установлено на ПК и PS5. Нужной игры нет — поставим по запросу.</p>
+        </header>
+
+        <div class="gf" data-gf>
+          <div class="gf-stage">
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/cs2.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/cs2.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>Counter-Strike 2</b><span class="mono">Тактический шутер · ПК</span><i class="mono">01</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/dota2.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/dota2.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>Dota 2</b><span class="mono">MOBA · ПК</span><i class="mono">02</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/valorant.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/valorant.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>VALORANT</b><span class="mono">Тактический шутер · ПК</span><i class="mono">03</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/pubg.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/pubg.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>PUBG: Battlegrounds</b><span class="mono">Королевская битва · ПК</span><i class="mono">04</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/apex.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/apex.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>Apex Legends</b><span class="mono">Королевская битва · ПК</span><i class="mono">05</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/warface.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/warface.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>Warface</b><span class="mono">Онлайн-шутер · ПК</span><i class="mono">06</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/tanki.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/tanki.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>Танки Онлайн</b><span class="mono">Танковый экшен · ПК</span><i class="mono">07</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/gta6.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/gta6.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>GTA 6</b><span class="mono">Открытый мир · PS5</span><i class="mono">08</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/fc27.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/fc27.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>FIFA 27</b><span class="mono">Футбол · PS5</span><i class="mono">09</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/ufc5.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/ufc5.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>UFC 5</b><span class="mono">Файтинг · PS5</span><i class="mono">10</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/ufc6.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/ufc6.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>UFC 6</b><span class="mono">Файтинг · PS5</span><i class="mono">11</i></figcaption></figure>
+            <figure class="gcard"><div class="g-art"><img class="g-bg" src="assets/games/mk1.jpg" alt="" loading="lazy" decoding="async"><img class="g-fg" src="assets/games/mk1.jpg" alt="" loading="lazy" decoding="async"></div><figcaption><b>Mortal Kombat 1</b><span class="mono">Файтинг · PS5</span><i class="mono">12</i></figcaption></figure>
+          </div>
+          <div class="shelf-ctrl">
+            <span class="mono shelf-count"><b data-gf-num>01</b> / 12</span>
+            <i class="shelf-line" aria-hidden="true"><i data-gf-bar></i></i>
+            <button class="sn-btn" type="button" data-gf-prev aria-label="Предыдущие игры"><svg class="ico ico-left" aria-hidden="true"><use href="#i-chev-up"></use></svg></button>
+            <button class="sn-btn" type="button" data-gf-next aria-label="Следующие игры"><svg class="ico ico-right" aria-hidden="true"><use href="#i-chev-up"></use></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section slide" id="booking" data-title="Бронь">
+      <div class="wrap wrap-wide">
+        <header class="sec-head">
+          <span class="ghost-word" aria-hidden="true">Бронь</span>
+          <div>
+            <p class="eyebrow">05 / Бронь</p>
+            <h2>Выбери место в&nbsp;клубе</h2>
+          </div>
+          <p class="sec-lead">Посмотри, где стоит каждый компьютер, и забронируй место в приложении LANGAME.</p>
+        </header>
+        <div class="book">
+          <figure class="map3d glass-panel" data-map>
+            <span class="mono map-tag">Вид сверху · схема клуба</span>
+            <div class="map-view" data-map-view>
+              <div class="map-fit" data-map-fit>
+                <div class="plane" data-plane>
+                  <i class="box slab slab-a"></i><i class="box slab slab-b"></i>
+                  <div class="room room-boot" data-room="bootcamp"><span class="room-name">Bootcamp</span></div>
+                  <div class="room room-uni" data-room="universe"><span class="room-name">Universe</span></div>
+                  <div class="room room-wc"><span class="room-name">WC</span></div>
+                  <div class="room room-admin"><span class="room-name">Стойка администратора</span></div>
+                  <div class="room room-ps" data-room="ps5"><span class="room-name">PS5</span></div>
+                  <div class="room room-vip" data-room="vip"><span class="room-name">Bootcamp VIP</span></div>
+                  <i class="box desk" style="left:30px;top:446px;width:100px;height:26px"></i>
+                  <span class="entry mono" style="left:22px;top:590px">Вход</span>
+
+                  <button class="box seat" type="button" data-zone="bootcamp" style="left:21px;top:61px">20</button>
+                  <button class="box seat" type="button" data-zone="bootcamp" style="left:21px;top:113px">19</button>
+                  <button class="box seat" type="button" data-zone="bootcamp" style="left:21px;top:165px">18</button>
+                  <button class="box seat" type="button" data-zone="bootcamp" style="left:21px;top:217px">17</button>
+                  <button class="box seat" type="button" data-zone="bootcamp" style="left:21px;top:269px">16</button>
+
+                  <button class="box seat" type="button" data-zone="universe" style="left:171px;top:25px">15</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:171px;top:77px">14</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:171px;top:129px">13</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:171px;top:181px">12</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:171px;top:233px">11</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:223px;top:25px">6</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:223px;top:77px">7</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:223px;top:129px">8</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:223px;top:181px">9</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:223px;top:233px">10</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:333px;top:25px">1</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:333px;top:77px">2</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:333px;top:129px">3</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:333px;top:181px">4</button>
+                  <button class="box seat" type="button" data-zone="universe" style="left:333px;top:233px">5</button>
+
+                  <button class="box seat seat-tv" type="button" data-zone="ps5" data-seat="TV5" style="left:180px;top:424px">TV5</button>
+                  <button class="box seat seat-tv" type="button" data-zone="ps5" data-seat="TV5" style="left:288px;top:424px">TV5</button>
+                  <button class="box seat seat-tv" type="button" data-zone="ps5" data-seat="TV5" style="left:396px;top:424px">TV5</button>
+
+                  <button class="box seat" type="button" data-zone="vip" style="left:253px;top:540px">24</button>
+                  <button class="box seat" type="button" data-zone="vip" style="left:305px;top:540px">23</button>
+                  <button class="box seat" type="button" data-zone="vip" style="left:357px;top:540px">22</button>
+                  <button class="box seat" type="button" data-zone="vip" style="left:409px;top:540px">21</button>
+                </div>
+              </div>
+            </div>
+            <figcaption class="map-note">Схема без масштаба. Занятость мест показывает только приложение LANGAME.</figcaption>
+          </figure>
+
+          <div class="pick glass-panel">
+            <div class="pick-tabs" role="group" aria-label="Зона">
+              <button type="button" data-pick-zone="universe" aria-pressed="true">Universe</button>
+              <button type="button" data-pick-zone="bootcamp" aria-pressed="false">Bootcamp</button>
+              <button type="button" data-pick-zone="vip" aria-pressed="false">Bootcamp VIP</button>
+              <button type="button" data-pick-zone="ps5" aria-pressed="false">PS5</button>
+            </div>
+            <div class="pick-sel">
+              <span class="pick-ico" aria-hidden="true"><i class="box"></i></span>
+              <div>
+                <span class="mono">Выбранное место</span>
+                <b data-pick-title aria-live="polite">Место 7 · Universe</b>
+              </div>
+            </div>
+            <dl class="pick-rows" data-pick-rows></dl>
+            <div class="pick-app">
+              <div class="langame-brand">
+                <img class="langame-mark" src="assets/langame-mark.svg" alt="" width="42" height="48">
+                <div><span class="langame-word">LANGAME</span><span class="langame-cap">бронирование мест</span></div>
+              </div>
+              <h3 class="langame-title">Бронирование — через приложение</h3>
+              <p class="langame-lead">В LANGAME видно свободные места и время. Выбери TrueGamers, нужное место, оплати — и приходи играть.</p>
+            </div>
+            <div class="stores">
+              <a class="store" data-store="googleplay" href="https://bit.ly/4ee72MT" target="_blank" rel="noopener" aria-label="Доступно в Google Play">
+                <img class="store-ico" src="assets/googleplay.svg" alt="" width="26" height="26" loading="lazy" decoding="async">
+                <span><small>Доступно в</small><b>Google Play</b></span>
+              </a>
+              <a class="store" data-store="appstore" href="https://bit.ly/4ee6HK7" target="_blank" rel="noopener" aria-label="Загрузите в App Store">
+                <svg class="store-ico" aria-hidden="true"><use href="#i-apple"></use></svg>
+                <span><small>Загрузите в</small><b>App Store</b></span>
+              </a>
+            </div>
+            <a class="text-link" href="https://langame.ru/software" target="_blank" rel="noopener">Подробнее о LANGAME <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+        </div>
+        <ol class="steps glass-panel">
+          <li><span class="mono">01</span><div><b>Скачай LANGAME</b><p>Приложение бесплатное, доступно на Android и iOS.</p></div></li>
+          <li><span class="mono">02</span><div><b>Выбери клуб и место</b><p>TrueGamers в списке клубов — жми на свободное место и время.</p></div></li>
+          <li><span class="mono">03</span><div><b>Оплати и приходи</b><p>Бронь закрепляется за тобой, стойка уже знает о визите.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section slide" id="bonuses" data-title="Бонусы">
+      <div class="wrap wrap-wide">
+        <p class="eyebrow">06 / Бонусы</p>
+        <h2>Бонусы</h2>
+        <p class="lead">Бонусы за пополнения, подписку, отзывы, друзей и поездки — играйте выгоднее.</p>
+        <div class="promos">
+          <article class="promo promo--wide"><div class="promo-hero"><span class="promo-big">+1500</span><span class="promo-unit">бонусов</span></div><div class="promo-txt"><h3>Кэшбэк от пополнения</h3><p>За пополнение от 1000 ₽ начисляются бонусы: 1000 ₽ → +150 · 2000 ₽ → +350 · 3000 ₽ → +600 · 4000 ₽ → +1000 · 5000 ₽ → +1500.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">10%</span><span class="promo-unit">кэшбэк</span></div><div class="promo-txt"><h3>Кэшбэк за месяц</h3><p>Клиентам из ТОП-10 по пополнениям игрового аккаунта за месяц — 10% от потраченной суммы.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">+50%</span><span class="promo-unit">тебе</span></div><div class="promo-txt"><h3>Приведи друга</h3><p>Другу 100 бонусов за регистрацию, тебе 50% от его первого пополнения.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">500</span><span class="promo-unit">бонусов</span></div><div class="promo-txt"><h3>День рождения</h3><p>Имениннику 500 бонусов — в день рождения и ещё 2 дня, при пополнении от 200 ₽.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">×2</span><span class="promo-unit">пополнение</span></div><div class="promo-txt"><h3>Удвоим пополнение</h3><p>Останови секундомер ровно на 5 секундах с первой попытки и забирай ×2. При пополнении от 500 ₽.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">100</span><span class="promo-unit">бонусов</span></div><div class="promo-txt"><h3>Новым посетителям</h3><p>100 бонусов для новых гостей клуба.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">50</span><span class="promo-unit">бонусов</span></div><div class="promo-txt"><h3>За подписку</h3><p>За подписку на нашу группу ВКонтакте дарим 50 бонусов.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">100</span><span class="promo-unit">бонусов</span></div><div class="promo-txt"><h3>За отзыв в 2ГИС</h3><p>Оставьте отзыв о клубе в 2ГИС и получите 100 бонусов.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">50%</span><span class="promo-unit">на такси</span></div><div class="promo-txt"><h3>Кэшбэк на такси</h3><p>Вернём 50% бонусами от суммы поездки, максимум 200 бонусов, при покупке от 1 часа.</p></div></article>
+          <article class="promo"><div class="promo-hero"><span class="promo-big">500 ₽</span><span class="promo-unit">подарок</span></div><div class="promo-txt"><h3>Сертификат к 23 февраля</h3><p>Подарочный сертификат от TrueGamers своему защитнику к 23 февраля.</p></div></article>
+        </div>
+        <p class="note">Условия и подробности — у администратора клуба в Telegram.</p>
+      </div>
+    </section>
+
+    <section class="section slide" id="rules" data-title="Правила">
+      <div class="wrap wrap-wide">
+        <p class="eyebrow">07 / Правила</p>
+        <h2>Правила</h2>
+        <ul class="rules">
+          <li>Администрация устанавливает цены и вправе штрафовать за нарушения, снимать оплаченное время или блокировать доступ.</li>
+          <li>Посетители младше 14 лет допускаются только со взрослыми. Ночью клуб не принимает лиц младше 18 лет.</li>
+          <li>Администрация может потребовать документ для подтверждения возраста и отказать в обслуживании нетрезвым посетителям.</li>
+          <li>Оплаченное время не возвращается, если посетитель сам отказался от услуг.</li>
+          <li>Запрещено устанавливать сторонние программы, запускать вредоносное ПО и менять настройки компьютеров.</li>
+          <li>Нельзя перемещать оборудование, отключать провода и трогать электросеть.</li>
+          <li>Запрещено спать, шуметь, оскорблять других, ругаться и игнорировать требования администрации.</li>
+          <li>Нельзя оставлять грязное рабочее место, превышать лимит пользователей или находиться без оплаченного места.</li>
+          <li>Запрещены снюс, насвай, интернет-казино, порнография, наркотический и экстремистский контент.</li>
+          <li>Запрещено проносить свою еду и напитки, находиться в верхней одежде, посещать служебные помещения и использовать открытый огонь.</li>
+          <li>За порчу имущества посетитель обязан возместить ущерб.</li>
+        </ul>
+        <p class="rules-main">Главное: соблюдайте порядок, бережно относитесь к оборудованию и выполняйте требования администрации.</p>
+      </div>
+    </section>
+
+    <section class="section slide" id="contacts" data-title="Контакты">
+      <div class="wrap wrap-wide">
+        <header class="sec-head sec-head--compact">
+          <span class="ghost-word" aria-hidden="true">Контакты</span>
+          <div>
+            <p class="eyebrow">08 / Контакты</p>
+            <h2>Контакты</h2>
+          </div>
+        </header>
+        <div class="contact-board glass-panel">
+          <div class="contact-main">
+            <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>Адрес</span>
+            <p class="big">ул. Заречный проезд, д.&nbsp;14</p>
+            <p class="contact-city">г. Тюмень</p>
+            <ul class="contact-facts">
+              <li><b>Режим</b><span>Круглосуточно · без выходных</span></li>
+              <li><b>Ориентир</b><span>ул. Заречный проезд, д. 14</span></li>
+              <li><b>Вход</b><span>Цокольный этаж, со стороны проезда</span></li>
+            </ul>
+            <div class="cell-actions">
+              <a class="btn btn-small" id="map-link" data-map-route href="https://yandex.ru/maps/?text=%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%2C%20%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C%2014" target="_blank" rel="noopener">Построить маршрут</a>
+              <button class="btn btn-small btn-ghost" id="copy-address" type="button">Скопировать адрес</button>
+            </div>
+          </div>
+          <div class="contact-aside">
+            <div class="contact-phone">
+              <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>Телефон</span>
+              <p class="big"><a class="contact-link" data-phone-link href="tel:+79028151182">+7 902 815-11-82</a></p>
+              <a class="btn btn-small" data-phone-link href="tel:+79028151182">Позвонить</a>
+            </div>
+            <div class="contact-tg">
+              <div class="contact-tg-copy">
+                <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-telegram"></use></svg>Telegram</span>
+                <div class="cell-actions">
+                  <a class="btn btn-small" data-telegram href="https://t.me/truegamerssss" target="_blank" rel="noopener">Наш канал</a>
+                  <a class="btn btn-small btn-ghost" data-telegram-admin href="https://t.me/tg_zareka_tmn" target="_blank" rel="noopener">Написать администратору</a>
+                </div>
+              </div>
+              <a class="contact-qr" data-telegram-admin href="https://t.me/tg_zareka_tmn" target="_blank" rel="noopener" aria-label="QR: написать администратору">
+                <img data-qr-admin alt="" width="112" height="112" loading="lazy" decoding="async">
+                <span class="mono">Админ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <div class="footer-row">
+            <img class="footer-logo" src="assets/logo-truegamers.svg" alt="TrueGamers" height="32" width="90">
+            <span>© TrueGamers</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="slide-atmosphere" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <script src="config.js"></script>
+  <script src="core.js?v=18" defer></script>
+  <script src="os.js?v=18" defer></script>
+  <script src="ui3d.js?v=39" defer></script>
+</body>
+</html>

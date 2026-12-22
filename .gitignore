@@ -1,0 +1,16 @@
+.env
+**/.env
+!**/.env.example
+bot/.runtime/
+bot/.venv/
+bot/miniapp/node_modules/
+bot/miniapp/dist/
+**/__pycache__/
+*.py[cod]
+*.db
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+backups/
+reference/
+.deploy/

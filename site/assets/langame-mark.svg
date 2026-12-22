@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 46" fill="none" role="img" aria-label="LANGAME">
+  <defs>
+    <linearGradient id="lgGrad" x1="6" y1="44" x2="38" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e11900"/>
+      <stop offset=".55" stop-color="#f5320a"/>
+      <stop offset="1" stop-color="#ff8a1e"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M8.33954 6.6709L9.93179 5.74948L19.8594 0L29.7912 5.74948L39.7189 11.499V22.7561L33.1878 18.9579V15.2805L26.5236 11.4239L19.8594 7.56313L13.1953 11.4239L8.33954 14.234V6.6709Z" fill="url(#lgGrad)"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M21.6678 37.3864L26.5236 34.5763L33.1877 30.7155V26.5254L39.7189 30.3236V34.5013L29.7912 40.2508L28.199 41.1722L21.6678 37.3864Z" fill="url(#lgGrad)"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.8595 45.9999L9.9318 40.2504L0 34.5009V23.002V11.4988L6.53113 7.71729V15.2804V23.002V26.1456V30.7152L13.1953 34.576L13.2618 34.6135L19.8595 38.4326L26.3947 42.2142L19.8595 45.9999Z" fill="#8f0d00"/>
+  <path fill="url(#lgGrad)" d="M14.8707 8.71387H8.33954V29.4812H14.8707V8.71387Z"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M31.4666 35.4974L28.199 41.1718L8.33954 29.4769L11.603 23.8066L31.4666 35.4974Z" fill="url(#lgGrad)"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M39.7189 33.4797L19.9011 22.0016V14.3926L39.7189 25.9124V33.4797Z" fill="url(#lgGrad)"/>
+</svg>

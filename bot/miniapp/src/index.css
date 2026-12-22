@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tg-bg: var(--tg-theme-bg-color, #07090f);
+  --tg-text: var(--tg-theme-text-color, #eaf1ff);
+  --tg-hint: var(--tg-theme-hint-color, #a7b3c7);
+  --tg-button: var(--tg-theme-button-color, #2f7bff);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(47, 123, 255, 0.22), transparent 55%),
+    var(--tg-bg);
+  color: var(--tg-text);
+  font-family: Manrope, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
