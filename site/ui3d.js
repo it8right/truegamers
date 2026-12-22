@@ -314,8 +314,8 @@
       var a = angles(), rx = a[0] * Math.PI / 180, rz = Math.abs(a[1]) * Math.PI / 180;
       var pw = 472 * Math.cos(rz) + 624 * Math.sin(rz);
       var ph = (472 * Math.sin(rz) + 624 * Math.cos(rz)) * Math.cos(rx);
-      var hi = Math.max(0.3, Math.min(1.15, Math.min(w / pw, h / ph)));
-      var lo = 0.3;
+      var hi = Math.max(0.16, Math.min(1.15, Math.min(w / pw, h / ph)));
+      var lo = 0.16;
       var pad = 6;
       var fitsAt = function (scale) {
         fit.style.setProperty("--fit", scale.toFixed(3));

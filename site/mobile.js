@@ -14,10 +14,13 @@
   function syncDock() {
     if (!dock) return;
     var slide = document.body.getAttribute("data-slide") || "hero";
+    var dockIds = { hero: 1, prices: 1, booking: 1, contacts: 1 };
     $$("a", dock).forEach(function (a) {
       var id = (a.getAttribute("href") || "").slice(1);
       a.classList.toggle("is-current", id === slide || (slide === "hero" && id === "hero"));
     });
+    var more = dock.querySelector("[data-m-menu]");
+    if (more) more.classList.toggle("is-current", !dockIds[slide]);
   }
 
   function zonePairs(tr) {

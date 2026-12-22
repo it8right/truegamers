@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css?v=40">
-  <link rel="stylesheet" href="mobile.css?v=3">
+  <link rel="stylesheet" href="mobile.css?v=10">
   <style>html,body{margin:0;background:#07090f;color:#eaf1ff}</style>
 </head>
 <body>
@@ -35,6 +35,9 @@
     <symbol id="i-chev-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></symbol>
     <symbol id="i-chev-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 10.4V19h11V10.4"/></g></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 13.1 12.9 20.6a1.8 1.8 0 0 1-2.5 0L3.4 13.6a1.8 1.8 0 0 1 0-2.5L10.9 3.6H19a1.4 1.4 0 0 1 1.4 1.4v8.1z"/><circle cx="15.2" cy="8.8" r="1.1"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M8 3.5v3.2M16 3.5v3.2M3.5 10h17"/></g></symbol>
   </svg>
 
   <div class="arena-fallback" aria-hidden="true"></div>
@@ -452,11 +455,11 @@
   </main>
 
   <nav class="m-dock" id="m-dock" aria-label="Разделы на телефоне">
-    <a href="#hero">Главная</a>
-    <a href="#prices">Цены</a>
-    <a href="#booking">Бронь</a>
-    <a href="#contacts">Связь</a>
-    <button type="button" data-m-menu>Ещё</button>
+    <a href="#hero" aria-label="Главная"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Главная</span></a>
+    <a href="#prices" aria-label="Цены"><svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg><span>Цены</span></a>
+    <a href="#booking" aria-label="Бронь"><svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Бронь</span></a>
+    <a href="#contacts" aria-label="Связь"><svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg><span>Связь</span></a>
+    <button type="button" data-m-menu aria-label="Ещё"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg><span>Ещё</span></button>
   </nav>
 
   <div class="slide-atmosphere" aria-hidden="true"></div>
@@ -471,9 +474,9 @@
   </div>
 
   <script src="config.js"></script>
-  <script src="core.js?v=18" defer></script>
+  <script src="core.js?v=25" defer></script>
   <script src="os.js?v=19" defer></script>
-  <script src="ui3d.js?v=39" defer></script>
-  <script src="mobile.js?v=2" defer></script>
+  <script src="ui3d.js?v=40" defer></script>
+  <script src="mobile.js?v=3" defer></script>
 </body>
 </html>
